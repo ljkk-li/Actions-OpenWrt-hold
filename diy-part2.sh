@@ -163,11 +163,8 @@ git clone --depth=1 https://github.com/rosywrt/luci-theme-rosy.git
 cp -rf luci-theme-rosy/luci-theme-rosy package/luci-theme-rosy
 
 #添加istore
-git clone --depth=1 https://github.com/linkease/istore-ui.git
-cp -rf istore-ui/app-store-ui package/app-store-ui
 git clone --depth=1 https://github.com/linkease/istore.git
 cp -rf istore/luci/luci-app-store package/luci-app-store
-#rm -rf istore-ui istore
 
 #添加luci-app-amlogic
 git clone --depth=1 https://github.com/ophub/luci-app-amlogic.git
