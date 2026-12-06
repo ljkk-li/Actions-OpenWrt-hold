@@ -7,10 +7,6 @@
 # Author: P3TERX
 # Blog: https://p3terx.com
 #============================================================
-
-# Modify default IP
-#sed -i 's/192.168.1.1/192.168.99.2/g' package/base-files/files/bin/config_generate
-sed -i 's/192.168.1.1/192.168.99.2/g' package/base-files/luci2/bin/config_generate
 #移除不用软件包
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-wrtbwmon
@@ -183,11 +179,12 @@ sed -i "s|.img.gz|_FOL+SFE.img.gz|g" package/luci-app-amlogic/root/etc/config/am
 # 4.Set the download path of the kernel in your github.com repository
 sed -i "s|opt/kernel|BuildARMv8|g" package/luci-app-amlogic/root/etc/config/amlogic
 
-#添加argon-config 使用 最新argon
-git clone --depth=1 https://github.com/jerrykuku/luci-app-argon-config package/luci-app-argon-config
 #git clone --depth=1 -b 18.06 https://github.com/jerrykuku/luci-theme-argon package/luci-theme-argon
 #添加argon-config 使用 最新argon-23.05-luci
 git clone --depth=1 https://github.com/jerrykuku/luci-theme-argon package/luci-theme-argon
+
+# Modify default IP
+sed -i 's/192.168.1.1/192.168.216.2/g' package/base-files/files/bin/config_generate
 
 #修改makefile
 find package/*/ -maxdepth 2 -path "*/Makefile" | xargs -i sed -i 's/include\ \.\.\/\.\.\/luci\.mk/include \$(TOPDIR)\/feeds\/luci\/luci\.mk/g' {}
